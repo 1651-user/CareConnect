@@ -395,6 +395,526 @@ export const SYMPTOMS_DATABASE: Record<string, SymptomData> = {
     severity: 'medium',
     category: 'Neurological'
   },
+
+  // Musculoskeletal - Additional
+  'fractures': {
+    id: 'fractures',
+    name: 'Fractures',
+    aliases: ['broken bone', 'fracture', 'broken', 'break', 'cracked bone'],
+    severity: 'high',
+    category: 'Musculoskeletal',
+    redFlag: true
+  },
+  'sprains': {
+    id: 'sprains',
+    name: 'Sprains',
+    aliases: ['sprain', 'sprained', 'twisted ankle', 'twisted joint', 'ligament injury'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'strains': {
+    id: 'strains',
+    name: 'Strains',
+    aliases: ['strain', 'strained muscle', 'pulled muscle', 'muscle pull'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'dislocations': {
+    id: 'dislocations',
+    name: 'Dislocations',
+    aliases: ['dislocation', 'dislocated', 'out of joint', 'joint displacement'],
+    severity: 'high',
+    category: 'Musculoskeletal',
+    redFlag: true
+  },
+  'arthritis_pain': {
+    id: 'arthritis_pain',
+    name: 'Arthritis Pain',
+    aliases: ['arthritis', 'joint arthritis', 'arthritis pain', 'arthritic pain'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'osteoporosis_weakness': {
+    id: 'osteoporosis_weakness',
+    name: 'Osteoporosis-related Weakness',
+    aliases: ['osteoporosis', 'weak bones', 'brittle bones', 'bone weakness'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'neck_pain': {
+    id: 'neck_pain',
+    name: 'Neck Pain',
+    aliases: ['neck ache', 'pain in neck', 'neck hurts', 'cervical pain'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'shoulder_stiffness': {
+    id: 'shoulder_stiffness',
+    name: 'Shoulder Stiffness',
+    aliases: ['stiff shoulder', 'shoulder stiffness', 'frozen shoulder', 'shoulder rigidity'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'muscle_cramps': {
+    id: 'muscle_cramps',
+    name: 'Muscle Cramps',
+    aliases: ['cramp', 'cramping', 'muscle cramp', 'spasm', 'charley horse', 'cramped muscle'],
+    severity: 'low',
+    category: 'Musculoskeletal'
+  },
+
+  // Eye & Ear - Additional
+  'eye_pain': {
+    id: 'eye_pain',
+    name: 'Eye Pain',
+    aliases: ['eye ache', 'pain in eye', 'eye hurts', 'ocular pain', 'eye discomfort'],
+    severity: 'medium',
+    category: 'Eye'
+  },
+  'red_eyes': {
+    id: 'red_eyes',
+    name: 'Redness in Eyes',
+    aliases: ['red eyes', 'eye redness', 'bloodshot eyes', 'red and irritated eyes', 'eye inflammation'],
+    severity: 'low',
+    category: 'Eye'
+  },
+  'dry_eyes': {
+    id: 'dry_eyes',
+    name: 'Dry Eyes',
+    aliases: ['dry eye', 'dry eyes', 'eye dryness', 'scratchy eyes', 'irritated dry eyes'],
+    severity: 'low',
+    category: 'Eye'
+  },
+  'watery_eyes': {
+    id: 'watery_eyes',
+    name: 'Watery Eyes',
+    aliases: ['watery eye', 'tearing', 'excessive tearing', 'watery', 'tear production'],
+    severity: 'low',
+    category: 'Eye'
+  },
+  'light_sensitivity': {
+    id: 'light_sensitivity',
+    name: 'Sensitivity to Light',
+    aliases: ['sensitivity to light', 'photophobia', 'light sensitive', 'bright light hurts', 'cannot tolerate light'],
+    severity: 'medium',
+    category: 'Eye'
+  },
+  'double_vision': {
+    id: 'double_vision',
+    name: 'Double Vision',
+    aliases: ['double vision', 'diplopia', 'seeing double', 'vision doubled', 'two images'],
+    severity: 'high',
+    category: 'Eye',
+    redFlag: true
+  },
+  'blurred_vision': {
+    id: 'blurred_vision',
+    name: 'Blurred Vision',
+    aliases: ['blurry vision', 'blurred', 'blur', 'fuzzy vision', 'vision blurred'],
+    severity: 'medium',
+    category: 'Eye'
+  },
+  'eye_irritation': {
+    id: 'eye_irritation',
+    name: 'Eye Irritation',
+    aliases: ['irritated eye', 'eye irritation', 'irritation in eye', 'scratched eye', 'eye feels scratchy'],
+    severity: 'low',
+    category: 'Eye'
+  },
+  'ear_pain': {
+    id: 'ear_pain',
+    name: 'Ear Pain',
+    aliases: ['ear ache', 'ear pain', 'pain in ear', 'ear hurts', 'otalgia', 'earache'],
+    severity: 'medium',
+    category: 'Ear'
+  },
+  'hearing_loss': {
+    id: 'hearing_loss',
+    name: 'Hearing Loss',
+    aliases: ['hearing loss', 'can\'t hear', 'hearing impairment', 'deaf', 'lost hearing', 'reduced hearing'],
+    severity: 'medium',
+    category: 'Ear'
+  },
+  'tinnitus': {
+    id: 'tinnitus',
+    name: 'Ringing in Ears (Tinnitus)',
+    aliases: ['ringing in ears', 'tinnitus', 'ear ringing', 'buzzing in ear', 'humming in ear', 'ear buzzing'],
+    severity: 'low',
+    category: 'Ear'
+  },
+  'ear_discharge': {
+    id: 'ear_discharge',
+    name: 'Ear Discharge',
+    aliases: ['ear discharge', 'ear drainage', 'pus from ear', 'fluid from ear', 'ear draining'],
+    severity: 'medium',
+    category: 'Ear'
+  },
+
+  // Respiratory - Additional
+  'cold': {
+    id: 'cold',
+    name: 'Cold',
+    aliases: ['common cold', 'cold', 'common cold symptoms', 'caught a cold', 'head cold'],
+    severity: 'low',
+    category: 'Respiratory'
+  },
+  'runny_nose': {
+    id: 'runny_nose',
+    name: 'Runny Nose',
+    aliases: ['runny nose', 'nasal discharge', 'nose running', 'rhinorrhea', 'dripping nose'],
+    severity: 'low',
+    category: 'Respiratory'
+  },
+  'sneezing': {
+    id: 'sneezing',
+    name: 'Sneezing',
+    aliases: ['sneezing', 'sneeze', 'sneezes', 'frequent sneezing', 'constant sneezing'],
+    severity: 'low',
+    category: 'Respiratory'
+  },
+  'asthma_attacks': {
+    id: 'asthma_attacks',
+    name: 'Asthma Attacks',
+    aliases: ['asthma attack', 'asthma', 'asthmatic attack', 'acute asthma'],
+    severity: 'high',
+    category: 'Respiratory',
+    redFlag: true
+  },
+  'nosebleeds': {
+    id: 'nosebleeds',
+    name: 'Nosebleeds',
+    aliases: ['nosebleed', 'epistaxis', 'nose bleeding', 'bleeding nose', 'blood from nose'],
+    severity: 'medium',
+    category: 'Respiratory'
+  },
+  'sinus_congestion': {
+    id: 'sinus_congestion',
+    name: 'Sinus Congestion',
+    aliases: ['sinus congestion', 'sinus', 'sinus pressure', 'nasal sinus', 'blocked sinuses'],
+    severity: 'low',
+    category: 'Respiratory'
+  },
+
+  // Digestive - Additional
+  'stomach_pain': {
+    id: 'stomach_pain',
+    name: 'Stomach Pain',
+    aliases: ['stomach ache', 'stomach pain', 'tummy ache', 'belly ache', 'gastric pain'],
+    severity: 'medium',
+    category: 'Gastrointestinal'
+  },
+  'acid_reflux': {
+    id: 'acid_reflux',
+    name: 'Acid Reflux',
+    aliases: ['acid reflux', 'reflux', 'gerd', 'heartburn', 'indigestion', 'stomach acid'],
+    severity: 'medium',
+    category: 'Gastrointestinal'
+  },
+  'ulcers': {
+    id: 'ulcers',
+    name: 'Ulcers',
+    aliases: ['ulcer', 'peptic ulcer', 'stomach ulcer', 'ulceration', 'ulcered'],
+    severity: 'high',
+    category: 'Gastrointestinal'
+  },
+  'heartburn': {
+    id: 'heartburn',
+    name: 'Heartburn',
+    aliases: ['heartburn', 'burning chest', 'burning sensation', 'chest burning'],
+    severity: 'low',
+    category: 'Gastrointestinal'
+  },
+  'indigestion': {
+    id: 'indigestion',
+    name: 'Indigestion',
+    aliases: ['indigestion', 'upset stomach', 'indigestible', 'digestive upset', 'dyspepsia'],
+    severity: 'low',
+    category: 'Gastrointestinal'
+  },
+  'loss_of_taste': {
+    id: 'loss_of_taste',
+    name: 'Loss of Taste',
+    aliases: ['loss of taste', 'can\'t taste', 'no taste', 'taste loss', 'ageusia', 'diminished taste'],
+    severity: 'medium',
+    category: 'Gastrointestinal'
+  },
+  'difficulty_swallowing': {
+    id: 'difficulty_swallowing',
+    name: 'Difficulty Swallowing',
+    aliases: ['difficulty swallowing', 'hard to swallow', 'can\'t swallow', 'dysphagia', 'swallowing difficulty'],
+    severity: 'medium',
+    category: 'Gastrointestinal'
+  },
+
+  // Skin & Hair - Additional
+  'itching_skin': {
+    id: 'itching_skin',
+    name: 'Itching',
+    aliases: ['itchy skin', 'skin itching', 'pruritic', 'itchy', 'scratchy skin'],
+    severity: 'low',
+    category: 'Dermatological'
+  },
+  'swelling_skin': {
+    id: 'swelling_skin',
+    name: 'Swelling',
+    aliases: ['swelling', 'swollen skin', 'puffiness', 'edematous', 'inflamed'],
+    severity: 'medium',
+    category: 'Dermatological'
+  },
+  'bruising': {
+    id: 'bruising',
+    name: 'Bruising',
+    aliases: ['bruise', 'bruising', 'bruised', 'contusion', 'black and blue'],
+    severity: 'low',
+    category: 'Dermatological'
+  },
+  'acne': {
+    id: 'acne',
+    name: 'Acne',
+    aliases: ['acne', 'pimples', 'zits', 'breakouts', 'acneic', 'pimple'],
+    severity: 'low',
+    category: 'Dermatological'
+  },
+  'dry_skin': {
+    id: 'dry_skin',
+    name: 'Dry Skin',
+    aliases: ['dry skin', 'xerosis', 'parched skin', 'flaky skin', 'skin dryness'],
+    severity: 'low',
+    category: 'Dermatological'
+  },
+  'hair_loss': {
+    id: 'hair_loss',
+    name: 'Hair Loss',
+    aliases: ['hair loss', 'losing hair', 'alopecia', 'hair falling out', 'bald spots'],
+    severity: 'low',
+    category: 'Dermatological'
+  },
+  'dandruff': {
+    id: 'dandruff',
+    name: 'Dandruff',
+    aliases: ['dandruff', 'flakes', 'scalp flakes', 'seborrheic dermatitis', 'white flakes'],
+    severity: 'low',
+    category: 'Dermatological'
+  },
+  'sunburn': {
+    id: 'sunburn',
+    name: 'Sunburn',
+    aliases: ['sunburn', 'burned skin', 'sun damage', 'red from sun', 'solar burn'],
+    severity: 'medium',
+    category: 'Dermatological'
+  },
+  'fungal_infections': {
+    id: 'fungal_infections',
+    name: 'Fungal Infections',
+    aliases: ['fungal infection', 'fungus', 'ring worm', 'yeast infection', 'mycosis', 'fungal'],
+    severity: 'medium',
+    category: 'Dermatological'
+  },
+  'cuts_and_wounds': {
+    id: 'cuts_and_wounds',
+    name: 'Cuts and Wounds',
+    aliases: ['cut', 'cuts', 'wound', 'wounds', 'laceration', 'abrasion', 'gash', 'bleeding cut'],
+    severity: 'medium',
+    category: 'Dermatological'
+  },
+  'burns': {
+    id: 'burns',
+    name: 'Burns',
+    aliases: ['burn', 'burned', 'thermal burn', 'burned skin', 'burn injury', 'scalded'],
+    severity: 'medium',
+    category: 'Dermatological'
+  },
+
+  // Neurological - Additional
+  'tremors': {
+    id: 'tremors',
+    name: 'Tremors',
+    aliases: ['tremor', 'trembling', 'shaking', 'tremulous', 'shaky hands'],
+    severity: 'medium',
+    category: 'Neurological'
+  },
+  'numbness': {
+    id: 'numbness',
+    name: 'Numbness',
+    aliases: ['numbness', 'numb', 'loss of sensation', 'paresthesia', 'no feeling'],
+    severity: 'medium',
+    category: 'Neurological'
+  },
+  'tingling_sensation': {
+    id: 'tingling_sensation',
+    name: 'Tingling Sensation',
+    aliases: ['tingling', 'pins and needles', 'prickling', 'tingling sensation', 'paresthesia', 'feeling tingly'],
+    severity: 'medium',
+    category: 'Neurological'
+  },
+  'memory_lapses': {
+    id: 'memory_lapses',
+    name: 'Memory Lapses',
+    aliases: ['memory lapses', 'memory problems', 'forgetfulness', 'lapse in memory', 'forgetting'],
+    severity: 'medium',
+    category: 'Neurological'
+  },
+
+  // General / Systemic - Additional
+  'weakness_general': {
+    id: 'weakness_general',
+    name: 'Weakness',
+    aliases: ['weak', 'weakness', 'general weakness', 'feeling weak', 'lack of strength'],
+    severity: 'medium',
+    category: 'Systemic'
+  },
+  'night_sweats': {
+    id: 'night_sweats',
+    name: 'Night Sweats',
+    aliases: ['night sweats', 'sweating at night', 'nocturnal sweating', 'drenching sweats'],
+    severity: 'medium',
+    category: 'Systemic'
+  },
+  'swollen_lymph_nodes': {
+    id: 'swollen_lymph_nodes',
+    name: 'Swollen Lymph Nodes',
+    aliases: ['swollen lymph nodes', 'lymph node swelling', 'enlarged lymph nodes', 'lumps in neck', 'adenopathy'],
+    severity: 'medium',
+    category: 'Systemic'
+  },
+  'dehydration': {
+    id: 'dehydration',
+    name: 'Dehydration',
+    aliases: ['dehydration', 'dehydrated', 'fluid loss', 'not enough water', 'dry mouth'],
+    severity: 'medium',
+    category: 'Systemic'
+  },
+  'excessive_sweating': {
+    id: 'excessive_sweating',
+    name: 'Excessive Sweating',
+    aliases: ['excessive sweating', 'hyperhidrosis', 'sweating a lot', 'profuse sweating', 'heavy sweating'],
+    severity: 'low',
+    category: 'Systemic'
+  },
+  'anemia_related_fatigue': {
+    id: 'anemia_related_fatigue',
+    name: 'Anemia-related Fatigue',
+    aliases: ['anemia fatigue', 'anemic fatigue', 'tiredness from anemia', 'anemia', 'low blood count'],
+    severity: 'medium',
+    category: 'Systemic'
+  },
+
+  // Mental Health - Additional
+  'stress': {
+    id: 'stress',
+    name: 'Stress',
+    aliases: ['stress', 'stressed', 'stressed out', 'stress and anxiety', 'under stress'],
+    severity: 'low',
+    category: 'Mental Health'
+  },
+  'panic_attacks': {
+    id: 'panic_attacks',
+    name: 'Panic Attacks',
+    aliases: ['panic attack', 'panic', 'panicking', 'panic disorder', 'panic episode'],
+    severity: 'medium',
+    category: 'Mental Health'
+  },
+  'mood_swings': {
+    id: 'mood_swings',
+    name: 'Mood Swings',
+    aliases: ['mood swings', 'mood changes', 'emotional swings', 'mood shifts', 'changing mood'],
+    severity: 'low',
+    category: 'Mental Health'
+  },
+  'irritability': {
+    id: 'irritability',
+    name: 'Irritability',
+    aliases: ['irritable', 'irritability', 'easily annoyed', 'irritated', 'grumpy'],
+    severity: 'low',
+    category: 'Mental Health'
+  },
+  'lack_of_concentration': {
+    id: 'lack_of_concentration',
+    name: 'Lack of Concentration',
+    aliases: ['lack of concentration', 'can\'t concentrate', 'difficulty concentrating', 'lack of focus', 'poor concentration', 'can\'t focus'],
+    severity: 'low',
+    category: 'Mental Health'
+  },
+
+  // Other Daily-Life Issues
+  'toothache': {
+    id: 'toothache',
+    name: 'Toothache',
+    aliases: ['toothache', 'tooth pain', 'dental pain', 'tooth ache', 'tooth hurts'],
+    severity: 'medium',
+    category: 'Other'
+  },
+  'menstrual_cramps': {
+    id: 'menstrual_cramps',
+    name: 'Menstrual Cramps',
+    aliases: ['menstrual cramps', 'period cramps', 'dysmenorrhea', 'menstrual pain', 'period pain'],
+    severity: 'low',
+    category: 'Other'
+  },
+  'painful_urination': {
+    id: 'painful_urination',
+    name: 'Painful Urination',
+    aliases: ['painful urination', 'pain when urinating', 'dysuria', 'burning urination', 'painful pee'],
+    severity: 'medium',
+    category: 'Other'
+  },
+  'frequent_urination': {
+    id: 'frequent_urination',
+    name: 'Frequent Urination',
+    aliases: ['frequent urination', 'urinating frequently', 'urinating often', 'polyuria', 'peeing a lot'],
+    severity: 'low',
+    category: 'Other'
+  },
+  'high_blood_pressure': {
+    id: 'high_blood_pressure',
+    name: 'High Blood Pressure',
+    aliases: ['high blood pressure', 'hypertension', 'elevated blood pressure', 'bp high', 'high bp'],
+    severity: 'medium',
+    category: 'Other',
+    redFlag: true
+  },
+  'low_blood_pressure': {
+    id: 'low_blood_pressure',
+    name: 'Low Blood Pressure',
+    aliases: ['low blood pressure', 'hypotension', 'low bp', 'bp low', 'blood pressure low'],
+    severity: 'medium',
+    category: 'Other'
+  },
+  'palpitations_other': {
+    id: 'palpitations_other',
+    name: 'Palpitations',
+    aliases: ['palpitations', 'heart palpitations', 'palpitating heart', 'palpitate'],
+    severity: 'medium',
+    category: 'Other'
+  },
+  'loss_of_appetite': {
+    id: 'loss_of_appetite',
+    name: 'Loss of Appetite',
+    aliases: ['loss of appetite', 'no appetite', 'can\'t eat', 'don\'t want to eat', 'anorexia', 'lost appetite'],
+    severity: 'medium',
+    category: 'Other'
+  },
+  'weight_gain': {
+    id: 'weight_gain',
+    name: 'Weight Gain',
+    aliases: ['weight gain', 'gaining weight', 'weight increase', 'put on weight', 'gained weight'],
+    severity: 'low',
+    category: 'Other'
+  },
+  'weight_loss': {
+    id: 'weight_loss',
+    name: 'Weight Loss',
+    aliases: ['weight loss', 'losing weight', 'weight decrease', 'lost weight', 'losing pounds'],
+    severity: 'medium',
+    category: 'Other'
+  },
+  'allergies': {
+    id: 'allergies',
+    name: 'Allergies',
+    aliases: ['allergies', 'allergy', 'allergic', 'allergy symptoms', 'allergic symptoms', 'environmental allergies'],
+    severity: 'low',
+    category: 'Other'
+  },
 };
 
 // ============================================
