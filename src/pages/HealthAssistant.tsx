@@ -135,6 +135,20 @@ const HealthAssistant = () => {
             };
         }
 
+        if (input.match(/leg.*pain|legs.*hurt|walking.*pain|muscle.*leg|leg.*ache|can't.*walk|trouble.*walking|limping|leg.*weakness/i)) {
+            return {
+                text: "Leg pain can have multiple causes: muscle strain from overuse/exercise, poor circulation, nerve compression, arthritis, or injury. Management depends on the cause:\n\n• Rest and elevation - Take pressure off legs\n• Ice or heat - Ice for 48 hours if acute injury, heat for stiffness\n• Pain relief - Over-the-counter ibuprofen or acetaminophen\n• Compression - Wear supportive socks or wrap\n• Gentle stretching - After acute pain subsides\n• Gradual activity - Return slowly to normal movement\n\n⚠️ Seek immediate care if: severe swelling, signs of DVT (calf swelling + pain), or unable to bear weight. See a doctor if pain persists over 2 weeks.",
+                type: 'info'
+            };
+        }
+
+        if (input.match(/muscle.*ache|muscle.*pain|sore.*muscle|myalgia|body.*ache|joint.*pain|arthritis|stiffness/i)) {
+            return {
+                text: "Muscle and joint pain management:\n\n• Rest - Allow affected area to recover\n• RICE method - Rest, Ice, Compression, Elevation\n• Over-the-counter pain relief - Ibuprofen (anti-inflammatory) or acetaminophen\n• Heat therapy - After 48 hours, use heat for stiffness\n• Gentle stretching - Prevent muscle tightness\n• Gradual exercise - Low-impact activities like swimming or walking\n• Hydration - Helps with muscle recovery\n\nCommon causes: overuse, poor posture, aging, arthritis, viral illness. Most improve within 1-2 weeks. See a doctor if: severe pain, swelling, inability to move, or pain lasting over 2 weeks.",
+                type: 'info'
+            };
+        }
+
         // General wellness questions
         if (input.match(/wellness|health|healthy|well-being|preventive/i)) {
             return {

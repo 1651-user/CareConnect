@@ -99,7 +99,7 @@ export const SYMPTOMS_DATABASE: Record<string, SymptomData> = {
   'weakness': {
     id: 'weakness',
     name: 'Weakness',
-    aliases: ['weak', 'weakness', 'no strength', 'feeble', 'muscle weakness', 'can\'t lift', 'limb weakness'],
+    aliases: ['weak', 'weakness', 'no strength', 'feeble', 'muscle pain', 'muscle weakness', 'can\'t lift', 'limb weakness'],
     severity: 'medium',
     category: 'Neurological'
   },
@@ -278,6 +278,27 @@ export const SYMPTOMS_DATABASE: Record<string, SymptomData> = {
     name: 'Back Pain',
     aliases: ['backache', 'lower back pain', 'upper back pain', 'spinal pain', 'back ache', 'lumbar pain', 'back hurts'],
     severity: 'low',
+    category: 'Musculoskeletal'
+  },
+  'leg_pain': {
+    id: 'leg_pain',
+    name: 'Leg Pain',
+    aliases: ['leg ache', 'pain in legs', 'leg pain', 'leg hurts', 'legs hurt', 'aching legs', 'painful legs', 'sore legs', 'lower limb pain', 'thigh pain', 'calf pain', 'shin pain', 'foot pain'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'walking_difficulty': {
+    id: 'walking_difficulty',
+    name: 'Difficulty Walking',
+    aliases: ['can\'t walk', 'trouble walking', 'difficulty walking', 'hard to walk', 'walking problems', 'limping', 'painful walking', 'unable to walk', 'walking pain'],
+    severity: 'medium',
+    category: 'Musculoskeletal'
+  },
+  'limb_weakness': {
+    id: 'limb_weakness',
+    name: 'Limb Weakness',
+    aliases: ['weak legs', 'leg weakness', 'weak arms', 'arm weakness', 'limb weakness', 'can\'t lift leg', 'can\'t move leg', 'weak limbs'],
+    severity: 'medium',
     category: 'Musculoskeletal'
   },
 
@@ -478,6 +499,66 @@ export const CONDITIONS_DATABASE: Condition[] = [
     nextSteps: ['Urinalysis test', 'Antibiotic course', 'Follow-up if recurrent'],
     relatedConditions: []
   },
+  {
+    id: 'muscle_strain',
+    name: 'Muscle Strain or Overuse Injury',
+    symptoms: ['muscle_pain', 'leg_pain', 'walking_difficulty'],
+    severityRange: [30, 65],
+    duration: '3-7 days',
+    description: 'Muscle pain caused by strain, overuse, or minor injury. Usually resolves with rest and care.',
+    recommendations: [
+      'Rest the affected area for 24-48 hours',
+      'Apply ice for first 48 hours (20 min intervals)',
+      'Use over-the-counter pain relievers (ibuprofen, acetaminophen)',
+      'Gently stretch after pain subsides',
+      'Use compression bandage if swelling present',
+      'Gradually return to activity'
+    ],
+    redFlag: false,
+    requiresEmergency: false,
+    nextSteps: ['Rest and ice', 'Monitor improvement', 'Physical therapy if persistent'],
+    relatedConditions: ['joint_pain']
+  },
+  {
+    id: 'leg_pain_condition',
+    name: 'Leg Pain (Lower Extremity)',
+    symptoms: ['leg_pain', 'walking_difficulty'],
+    severityRange: [30, 70],
+    duration: 'Varies (1-14 days)',
+    description: 'Leg pain can result from muscle strain, poor circulation, nerve issues, or other causes. Should improve with rest.',
+    recommendations: [
+      'Rest and elevate legs when possible',
+      'Apply ice or heat as appropriate',
+      'Stay active but avoid high-impact activities',
+      'Wear compression socks if helpful',
+      'Stay hydrated and maintain good nutrition',
+      'See doctor if pain worsens or persists over 2 weeks'
+    ],
+    redFlag: false,
+    requiresEmergency: false,
+    nextSteps: ['Rest and monitor', 'Leg elevation', 'Doctor visit if persistent'],
+    relatedConditions: ['muscle_strain', 'joint_pain']
+  },
+  {
+    id: 'arthritis',
+    name: 'Arthritis (Joint Inflammation)',
+    symptoms: ['joint_pain', 'leg_pain', 'walking_difficulty'],
+    severityRange: [40, 75],
+    duration: 'Chronic/long-term',
+    description: 'Inflammation of joints causing pain and stiffness. Can be osteoarthritis or rheumatoid arthritis.',
+    recommendations: [
+      'Maintain healthy weight to reduce joint stress',
+      'Exercise regularly (low-impact: swimming, walking)',
+      'Use heat therapy for stiffness',
+      'Take anti-inflammatory medications',
+      'Physical therapy for range of motion',
+      'Consult rheumatologist for diagnosis and management'
+    ],
+    redFlag: false,
+    requiresEmergency: false,
+    nextSteps: ['Doctor evaluation', 'Imaging tests', 'Long-term management plan'],
+    relatedConditions: ['muscle_strain']
+  },
 ];
 
 // ============================================
@@ -553,7 +634,7 @@ export function extractSymptoms(userInput: string): string[] {
 
   for (const [symptomId, symptomData] of Object.entries(SYMPTOMS_DATABASE)) {
     const keywords = [symptomData.name.toLowerCase(), ...symptomData.aliases];
-    
+
     for (const keyword of keywords) {
       if (normalized.includes(keyword)) {
         extracted.add(symptomId);
@@ -569,10 +650,10 @@ export function checkRedFlags(detectedSymptoms: string[]): RedFlagRule[] {
   const flagged: RedFlagRule[] = [];
 
   for (const rule of RED_FLAG_RULES) {
-    const allMatch = rule.symptoms.every(symptom => 
+    const allMatch = rule.symptoms.every(symptom =>
       detectedSymptoms.includes(symptom)
     );
-    
+
     if (allMatch) {
       flagged.push(rule);
     }
@@ -585,7 +666,7 @@ export function findMatchingConditions(detectedSymptoms: string[]): Condition[] 
   const matches: Array<{ condition: Condition; score: number }> = [];
 
   for (const condition of CONDITIONS_DATABASE) {
-    const matchCount = condition.symptoms.filter(sym => 
+    const matchCount = condition.symptoms.filter(sym =>
       detectedSymptoms.includes(sym)
     ).length;
 
