@@ -3,10 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Brain, Send, Bot, User, Sparkles, AlertCircle, Info, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import Footer from "@/components/Footer";
 import { extractSymptoms, SYMPTOMS_DATABASE, CONDITIONS_DATABASE } from "@/services/medicalKnowledgeBase";
 
 interface Message {
@@ -35,9 +33,19 @@ const HealthAssistant = () => {
     const [isTyping, setIsTyping] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
 
+    // Auto-scroll to latest message when new messages arrive
     useEffect(() => {
         if (scrollRef.current) {
-            scrollRef.current.scrollTo(0, scrollRef.current.scrollHeight);
+            // Use setTimeout to ensure DOM is fully updated before scrolling
+            setTimeout(() => {
+                if (scrollRef.current) {
+                    scrollRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                    const scrollArea = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]');
+                    if (scrollArea) {
+                        scrollArea.scrollTop = scrollArea.scrollHeight;
+                    }
+                }
+            }, 0);
         }
     }, [messages, isTyping]);
 
@@ -249,21 +257,21 @@ const HealthAssistant = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-background to-secondary/20 pt-24 pb-12">
-            <main className="container mx-auto px-4 max-w-4xl h-[calc(100vh-140px)] flex flex-col">
-                {/* Header Area */}
-                <div className="text-center mb-8 space-y-2 animate-fade-in">
+        <div className="h-screen w-screen bg-gradient-to-b from-background to-secondary/20 flex flex-col overflow-hidden">
+            <main className="flex-1 flex flex-col overflow-hidden pt-20 pb-0">
+                {/* Header Area - Fixed */}
+                <div className="text-center mb-4 space-y-2 animate-fade-in px-4">
                     <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-bold mb-2">
                         <Sparkles className="w-4 h-4" />
                         AI-Powered Wellness
                     </div>
-                    <h1 className="text-4xl font-black tracking-tight">Health <span className="text-primary">Assistant</span></h1>
-                    <p className="text-muted-foreground">Your 24/7 personalized companion for health guidance and wellness.</p>
+                    <h1 className="text-3xl font-black tracking-tight">Health <span className="text-primary">Assistant</span></h1>
+                    <p className="text-muted-foreground text-sm">Your 24/7 personalized companion for health guidance and wellness.</p>
                 </div>
 
-                {/* Chat Container */}
-                <Card className="flex-1 border-none shadow-2xl glass-card overflow-hidden flex flex-col mb-4 animate-fade-up">
-                    <CardHeader className="border-b border-border/50 bg-background/50 backdrop-blur-md py-4">
+                {/* Chat Container - Full Height Flex */}
+                <Card className="flex-1 border-none shadow-2xl glass-card overflow-hidden flex flex-col mx-4 mb-4 animate-fade-up">
+                    <CardHeader className="border-b border-border/50 bg-background/50 backdrop-blur-md py-4 flex-shrink-0">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <div className="relative">
@@ -290,12 +298,12 @@ const HealthAssistant = () => {
                     </CardHeader>
 
                     <CardContent className="flex-1 overflow-hidden p-0 flex flex-col">
-                        <ScrollArea className="flex-1 p-6" ref={scrollRef}>
+                        <div className="flex-1 overflow-y-auto p-6" ref={scrollRef}>
                             <div className="space-y-6">
                                 {messages.map((msg) => (
                                     <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} animate-in slide-in-from-bottom-2 duration-300`}>
-                                        <div className={`flex gap-3 max-w-[80%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                                            <Avatar className={`w-8 h-8 rounded-xl ${msg.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
+                                        <div className={`flex gap-3 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                                            <Avatar className={`w-8 h-8 rounded-xl flex-shrink-0 ${msg.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
                                                 {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                                             </Avatar>
                                             <div className={`p-4 rounded-2xl shadow-sm text-sm leading-relaxed whitespace-pre-wrap ${msg.sender === 'user'
@@ -317,7 +325,7 @@ const HealthAssistant = () => {
                                 {isTyping && (
                                     <div className="flex justify-start animate-pulse">
                                         <div className="flex gap-3 max-w-[80%]">
-                                            <Avatar className="w-8 h-8 rounded-xl bg-muted text-muted-foreground">
+                                            <Avatar className="w-8 h-8 rounded-xl bg-muted text-muted-foreground flex-shrink-0">
                                                 <Bot className="w-4 h-4" />
                                             </Avatar>
                                             <div className="bg-muted/50 p-4 rounded-2xl rounded-tl-none">
@@ -331,16 +339,16 @@ const HealthAssistant = () => {
                                     </div>
                                 )}
                             </div>
-                        </ScrollArea>
+                        </div>
 
-                        {/* Warning Banner */}
-                        <div className="px-6 py-2 bg-yellow-50/50 border-t border-yellow-100 flex items-center gap-2 text-[11px] text-yellow-800 font-medium">
-                            <AlertCircle className="w-3 h-3" />
+                        {/* Warning Banner - Sticky */}
+                        <div className="px-6 py-2 bg-yellow-50/50 border-t border-yellow-100 flex items-center gap-2 text-[11px] text-yellow-800 font-medium flex-shrink-0">
+                            <AlertCircle className="w-3 h-3 flex-shrink-0" />
                             Not a replacement for professional medical consultation. Seek immediate emergency care for critical symptoms.
                         </div>
 
-                        {/* Input Area */}
-                        <div className="p-4 border-t border-border/50 bg-background/50 backdrop-blur-md">
+                        {/* Input Area - Fixed */}
+                        <div className="p-4 border-t border-border/50 bg-background/50 backdrop-blur-md flex-shrink-0">
                             <div className="flex gap-3 items-center">
                                 <div className="flex-1 relative group">
                                     <Input
@@ -356,7 +364,7 @@ const HealthAssistant = () => {
                                 </div>
                                 <Button
                                     size="icon"
-                                    className="w-14 h-14 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95"
+                                    className="w-14 h-14 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95 flex-shrink-0"
                                     onClick={handleSend}
                                     disabled={isTyping}
                                 >
@@ -367,8 +375,8 @@ const HealthAssistant = () => {
                     </CardContent>
                 </Card>
 
-                {/* Footer info/tags */}
-                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] mt-2 opacity-60 font-bold uppercase tracking-widest text-muted-foreground">
+                {/* Footer info/tags - Sticky */}
+                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] px-4 pb-4 opacity-60 font-bold uppercase tracking-widest text-muted-foreground flex-shrink-0">
                     <span className="flex items-center gap-1"><Brain className="w-3 h-3" /> AI Analysis</span>
                     <span className="w-1 h-1 bg-muted-foreground rounded-full"></span>
                     <span className="flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Certified Content</span>
@@ -376,9 +384,6 @@ const HealthAssistant = () => {
                     <span className="flex items-center gap-1 font-bold">HIPAA Secure</span>
                 </div>
             </main>
-            <div className="mt-12">
-                <Footer />
-            </div>
         </div>
     );
 };
