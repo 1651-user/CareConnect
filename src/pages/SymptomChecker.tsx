@@ -1,129 +1,39 @@
 import { useState } from "react";
-import { Brain, Send, AlertCircle, CheckCircle, Loader2, Stethoscope, ArrowRight, RefreshCw } from "lucide-react";
+import { Brain, AlertCircle, CheckCircle, Loader2, Stethoscope, ArrowRight, RefreshCw, AlertTriangle, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
+import {
+  extractSymptoms,
+  checkRedFlags,
+  findMatchingConditions,
+  calculateConfidence,
+  buildExplanation,
+  SYMPTOMS_DATABASE,
+} from "@/services/medicalKnowledgeBase";
 
 interface SymptomResult {
     condition: string;
-    probability: string;
+    probability: number;
     severity: "low" | "medium" | "high";
     description: string;
     recommendations: string[];
+    explanation: string;
+    confidence: number;
+    requiresEmergency: boolean;
 }
 
-// Simulated AI symptom analysis (in production, this would call an AI API)
-const analyzeSymptoms = (symptoms: string): Promise<SymptomResult[]> => {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            const lowerSymptoms = symptoms.toLowerCase();
-            const results: SymptomResult[] = [];
-
-            if (lowerSymptoms.includes("headache") || lowerSymptoms.includes("head pain")) {
-                results.push({
-                    condition: "Tension Headache",
-                    probability: "High",
-                    severity: "low",
-                    description: "A common type of headache characterized by mild to moderate pain, often described as feeling like a tight band around the head.",
-                    recommendations: [
-                        "Rest in a quiet, dark room",
-                        "Stay hydrated - drink plenty of water",
-                        "Consider over-the-counter pain relief",
-                        "Practice stress-reduction techniques",
-                        "Consult a doctor if headaches persist for more than a week"
-                    ]
-                });
-            }
-
-            if (lowerSymptoms.includes("fever") || lowerSymptoms.includes("temperature")) {
-                results.push({
-                    condition: "Possible Viral Infection",
-                    probability: "Moderate",
-                    severity: "medium",
-                    description: "Fever is often a sign that your body is fighting an infection. Most fevers resolve on their own within a few days.",
-                    recommendations: [
-                        "Rest and get plenty of sleep",
-                        "Stay well-hydrated with water and electrolytes",
-                        "Monitor temperature regularly",
-                        "Take fever-reducing medication if needed",
-                        "Seek medical attention if fever exceeds 103°F (39.4°C)"
-                    ]
-                });
-            }
-
-            if (lowerSymptoms.includes("cough") || lowerSymptoms.includes("sore throat")) {
-                results.push({
-                    condition: "Upper Respiratory Infection",
-                    probability: "Moderate",
-                    severity: "low",
-                    description: "Common respiratory infections affecting the nose, throat, and airways. Usually resolves within 7-10 days.",
-                    recommendations: [
-                        "Rest your voice and get adequate sleep",
-                        "Drink warm liquids like tea with honey",
-                        "Use a humidifier to add moisture to the air",
-                        "Gargle with salt water for sore throat relief",
-                        "See a doctor if symptoms worsen after a week"
-                    ]
-                });
-            }
-
-            if (lowerSymptoms.includes("fatigue") || lowerSymptoms.includes("tired")) {
-                results.push({
-                    condition: "General Fatigue",
-                    probability: "High",
-                    severity: "low",
-                    description: "Persistent tiredness that can result from various factors including stress, poor sleep, or underlying health conditions.",
-                    recommendations: [
-                        "Aim for 7-9 hours of quality sleep",
-                        "Maintain a balanced diet rich in nutrients",
-                        "Exercise regularly but avoid overexertion",
-                        "Manage stress through relaxation techniques",
-                        "Consult a doctor if fatigue persists beyond 2 weeks"
-                    ]
-                });
-            }
-
-            if (lowerSymptoms.includes("chest pain") || lowerSymptoms.includes("difficulty breathing")) {
-                results.push({
-                    condition: "Respiratory or Cardiac Concern",
-                    probability: "Requires Evaluation",
-                    severity: "high",
-                    description: "Chest pain or breathing difficulties can have various causes, some of which require immediate medical attention.",
-                    recommendations: [
-                        "Seek immediate medical attention if pain is severe",
-                        "Call emergency services if experiencing crushing chest pain",
-                        "Note any accompanying symptoms",
-                        "Avoid physical exertion until evaluated",
-                        "Do not delay seeking professional medical care"
-                    ]
-                });
-            }
-
-            // Default result if no specific symptoms matched
-            if (results.length === 0) {
-                results.push({
-                    condition: "General Health Assessment",
-                    probability: "Analysis Complete",
-                    severity: "low",
-                    description: "Based on your described symptoms, we recommend monitoring your condition and consulting with a healthcare professional for a thorough evaluation.",
-                    recommendations: [
-                        "Keep track of your symptoms and their duration",
-                        "Maintain healthy lifestyle habits",
-                        "Stay hydrated and get adequate rest",
-                        "Consider scheduling a check-up with your doctor",
-                        "Return if symptoms persist or worsen"
-                    ]
-                });
-            }
-
-            resolve(results);
-        }, 2000);
-    });
-};
+interface RedFlagAlert {
+  name: string;
+  action: "emergency" | "urgent" | "escalate";
+  message: string;
+  followUp: string[];
+}
 
 const getSeverityColor = (severity: "low" | "medium" | "high") => {
     switch (severity) {
@@ -136,25 +46,123 @@ const getSeverityColor = (severity: "low" | "medium" | "high") => {
     }
 };
 
+const getSeverityBg = (severity: "low" | "medium" | "high") => {
+    switch (severity) {
+        case "low":
+            return "bg-green-50";
+        case "medium":
+            return "bg-amber-50";
+        case "high":
+            return "bg-red-50";
+    }
+};
+
+const getSeverityIcon = (severity: "low" | "medium" | "high") => {
+    switch (severity) {
+        case "low":
+            return <CheckCircle className="w-5 h-5 text-green-600" />;
+        case "medium":
+            return <AlertTriangle className="w-5 h-5 text-amber-600" />;
+        case "high":
+            return <AlertCircle className="w-5 h-5 text-red-600" />;
+    }
+};
+
 const SymptomChecker = () => {
     const [symptoms, setSymptoms] = useState("");
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [results, setResults] = useState<SymptomResult[] | null>(null);
+    const [redFlags, setRedFlags] = useState<RedFlagAlert[] | null>(null);
+    const [extractedSymptoms, setExtractedSymptoms] = useState<string[]>([]);
 
     const handleAnalyze = async () => {
         if (!symptoms.trim()) return;
 
         setIsAnalyzing(true);
         setResults(null);
+        setRedFlags(null);
+        setExtractedSymptoms([]);
 
-        const analysisResults = await analyzeSymptoms(symptoms);
-        setResults(analysisResults);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        const detected = extractSymptoms(symptoms);
+        setExtractedSymptoms(detected);
+
+        const flaggedRules = checkRedFlags(detected);
+        if (flaggedRules.length > 0) {
+            setRedFlags(flaggedRules.map(rule => ({
+                name: rule.name,
+                action: rule.action,
+                message: rule.message,
+                followUp: rule.followUp
+            })));
+        }
+
+        const conditions = findMatchingConditions(detected);
+        
+        if (detected.length === 0) {
+            const result: SymptomResult = {
+                condition: "Unable to Detect Specific Condition",
+                probability: 0,
+                severity: "low",
+                description: "The system could not identify specific symptoms. Try using terms like: headache, fever, cough, chest pain, fatigue, nausea, vomiting, etc.",
+                recommendations: [
+                    "Try describing symptoms using common medical terms",
+                    "Include location of any pain or discomfort",
+                    "Mention duration of symptoms (hours, days, weeks)",
+                    "Note any accompanying symptoms"
+                ],
+                explanation: "No recognized symptoms detected. Please provide more specific symptom information.",
+                confidence: 0,
+                requiresEmergency: false
+            };
+            setResults([result]);
+        } else if (conditions.length === 0) {
+            const result: SymptomResult = {
+                condition: "Symptom Review",
+                probability: 100,
+                severity: "low",
+                description: `Detected: ${detected.map(id => SYMPTOMS_DATABASE[id]?.name).join(', ')}. This combination warrants professional medical evaluation.`,
+                recommendations: [
+                    "Keep a symptom diary noting when they occur",
+                    "Note any triggers or patterns",
+                    "Stay hydrated and get adequate rest",
+                    "Schedule an appointment with your doctor",
+                    "Seek emergency care if symptoms worsen significantly"
+                ],
+                explanation: `Detected symptoms: ${detected.map(id => SYMPTOMS_DATABASE[id]?.name).join(', ')}`,
+                confidence: 60,
+                requiresEmergency: false
+            };
+            setResults([result]);
+        } else {
+            const triageResults: SymptomResult[] = conditions.slice(0, 3).map((condition, index) => {
+                const matchCount = condition.symptoms.filter(sym => detected.includes(sym)).length;
+                const confidence = calculateConfidence(matchCount, condition.symptoms.length);
+                
+                return {
+                    condition: condition.name,
+                    probability: Math.round(confidence),
+                    severity: index === 0 ? (confidence > 70 ? "medium" : "low") : "low",
+                    description: condition.description,
+                    recommendations: condition.recommendations,
+                    explanation: buildExplanation(condition, detected, confidence),
+                    confidence: Math.round(confidence),
+                    requiresEmergency: condition.requiresEmergency
+                };
+            });
+
+            setResults(triageResults);
+        }
+
         setIsAnalyzing(false);
     };
 
     const handleReset = () => {
         setSymptoms("");
         setResults(null);
+        setRedFlags(null);
+        setExtractedSymptoms([]);
     };
 
     return (
@@ -166,14 +174,14 @@ const SymptomChecker = () => {
                         <div className="inline-flex items-center gap-2 mb-6">
                             <span className="px-4 py-2 rounded-full glass-card text-primary text-sm font-medium flex items-center gap-2">
                                 <Brain className="w-4 h-4" />
-                                AI-Powered Health Analysis
+                                Advanced AI Health Analysis
                             </span>
                         </div>
                         <h1 className="text-4xl lg:text-5xl font-bold mb-4">
                             Symptom <span className="bg-gradient-to-r from-primary to-teal-600 bg-clip-text text-transparent">Checker</span>
                         </h1>
                         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                            Describe your symptoms and get instant AI-powered health insights. Remember, this is for informational purposes and not a replacement for professional medical advice.
+                            Describe your symptoms and get instant AI-powered health insights with confidence scoring and safety checks.
                         </p>
                     </div>
                 </section>
@@ -189,12 +197,12 @@ const SymptomChecker = () => {
                                     Describe Your Symptoms
                                 </CardTitle>
                                 <CardDescription>
-                                    Be as detailed as possible. Include when symptoms started, severity, and any related factors.
+                                    Example: "headache and fever for 2 days, persistent dry cough, feeling fatigued"
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <Textarea
-                                    placeholder="Example: I've had a persistent headache for 2 days, along with mild fatigue and occasional dizziness. The headache is worse in the morning..."
+                                    placeholder="Describe what you're experiencing... Include symptoms, duration, severity, and other relevant information..."
                                     value={symptoms}
                                     onChange={(e) => setSymptoms(e.target.value)}
                                     className="min-h-[150px] text-base transition-wellness focus:shadow-wellness"
@@ -209,7 +217,7 @@ const SymptomChecker = () => {
                                         {isAnalyzing ? (
                                             <>
                                                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                                Analyzing Symptoms...
+                                                Analyzing...
                                             </>
                                         ) : (
                                             <>
@@ -241,13 +249,13 @@ const SymptomChecker = () => {
                                         <Brain className="w-8 h-8 text-primary" />
                                     </div>
                                     <h3 className="text-lg font-semibold mb-2">Analyzing Your Symptoms</h3>
-                                    <p className="text-muted-foreground">Our AI is reviewing your symptoms to provide personalized insights...</p>
+                                    <p className="text-muted-foreground">Running AI analysis with safety checks...</p>
                                 </CardContent>
                             </Card>
                         )}
 
                         {/* Results */}
-                        {results && (
+                        {results && !isAnalyzing && (
                             <div className="space-y-6 animate-fade-up">
                                 {/* Disclaimer */}
                                 <Card className="border-amber-200 bg-amber-50/50 dark:bg-amber-950/20">
@@ -255,65 +263,153 @@ const SymptomChecker = () => {
                                         <div className="flex items-start gap-3">
                                             <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                                             <p className="text-sm text-amber-800 dark:text-amber-200">
-                                                <strong>Important:</strong> This analysis is for informational purposes only and should not replace professional medical advice. Please consult a healthcare provider for proper diagnosis and treatment.
+                                                <strong>Medical Disclaimer:</strong> This is AI-generated information for educational purposes only. Not a substitute for professional medical diagnosis or treatment.
                                             </p>
                                         </div>
                                     </CardContent>
                                 </Card>
 
-                                <h2 className="text-2xl font-bold">Analysis Results</h2>
-
-                                {results.map((result, index) => (
-                                    <Card key={index} className="glass-card border-0 shadow-wellness transition-wellness hover:shadow-wellness-lg">
-                                        <CardHeader>
-                                            <div className="flex items-start justify-between">
-                                                <div>
-                                                    <CardTitle className="text-xl mb-2">{result.condition}</CardTitle>
-                                                    <div className="flex items-center gap-3">
-                                                        <Badge variant="outline" className={getSeverityColor(result.severity)}>
-                                                            {result.severity.charAt(0).toUpperCase() + result.severity.slice(1)} Severity
-                                                        </Badge>
-                                                        <Badge variant="secondary">
-                                                            {result.probability} Match
-                                                        </Badge>
+                                {/* Red Flag Alerts */}
+                                {redFlags && redFlags.length > 0 && (
+                                    <div className="space-y-4">
+                                        {redFlags.map((flag, idx) => (
+                                            <Card
+                                                key={idx}
+                                                className={
+                                                    flag.action === "emergency"
+                                                        ? "border-red-400 bg-red-50/50 dark:bg-red-950/20"
+                                                        : "border-orange-400 bg-orange-50/50 dark:bg-orange-950/20"
+                                                }
+                                            >
+                                                <CardContent className="py-4">
+                                                    <div className="flex items-start gap-3">
+                                                        {flag.action === "emergency" ? (
+                                                            <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5 animate-pulse" />
+                                                        ) : (
+                                                            <AlertTriangle className="w-6 h-6 text-orange-600 flex-shrink-0 mt-0.5" />
+                                                        )}
+                                                        <div className="flex-1">
+                                                            <p className={
+                                                                flag.action === "emergency"
+                                                                    ? "font-bold text-red-800 dark:text-red-200"
+                                                                    : "font-bold text-orange-800 dark:text-orange-200"
+                                                            }>
+                                                                {flag.message}
+                                                            </p>
+                                                            {flag.action === "emergency" && (
+                                                                <div className="mt-3 flex gap-2">
+                                                                    <Button className="bg-red-600 hover:bg-red-700" size="sm">
+                                                                        🚨 Call Emergency (911)
+                                                                    </Button>
+                                                                </div>
+                                                            )}
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                {result.severity === "high" ? (
-                                                    <AlertCircle className="w-6 h-6 text-red-500" />
-                                                ) : (
-                                                    <CheckCircle className="w-6 h-6 text-green-500" />
-                                                )}
-                                            </div>
+                                                </CardContent>
+                                            </Card>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {/* Extracted Symptoms */}
+                                {extractedSymptoms.length > 0 && (
+                                    <Card className="glass-card border-0 shadow-wellness">
+                                        <CardHeader>
+                                            <CardTitle className="text-base">Detected Symptoms</CardTitle>
                                         </CardHeader>
-                                        <CardContent className="space-y-4">
-                                            <p className="text-muted-foreground">{result.description}</p>
-
-                                            <Separator />
-
-                                            <div>
-                                                <h4 className="font-semibold mb-3 flex items-center gap-2">
-                                                    <CheckCircle className="w-4 h-4 text-primary" />
-                                                    Recommendations
-                                                </h4>
-                                                <ul className="space-y-2">
-                                                    {result.recommendations.map((rec, recIndex) => (
-                                                        <li key={recIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                            <ArrowRight className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                                                            {rec}
-                                                        </li>
-                                                    ))}
-                                                </ul>
+                                        <CardContent>
+                                            <div className="flex flex-wrap gap-2">
+                                                {extractedSymptoms.map(symptomId => (
+                                                    <Badge key={symptomId} variant="secondary" className="px-3 py-1">
+                                                        {SYMPTOMS_DATABASE[symptomId]?.name || symptomId}
+                                                    </Badge>
+                                                ))}
                                             </div>
                                         </CardContent>
                                     </Card>
-                                ))}
+                                )}
+
+                                {/* Analysis Results */}
+                                <div>
+                                    <h2 className="text-2xl font-bold mb-4">Analysis Results</h2>
+                                    <div className="space-y-4">
+                                        {results.map((result, index) => (
+                                            <Card
+                                                key={index}
+                                                className={`glass-card border-0 shadow-wellness transition-wellness hover:shadow-wellness-lg ${getSeverityBg(
+                                                    result.severity
+                                                )}`}
+                                            >
+                                                <CardHeader>
+                                                    <div className="flex items-start justify-between">
+                                                        <div className="flex-1">
+                                                            <div className="flex items-center gap-2 mb-2">
+                                                                <CardTitle className="text-xl">{result.condition}</CardTitle>
+                                                                {index === 0 && result.probability >= 60 && (
+                                                                    <Badge className="bg-blue-100 text-blue-700">Most Likely</Badge>
+                                                                )}
+                                                            </div>
+                                                            <div className="flex items-center gap-3 flex-wrap">
+                                                                <Badge variant="outline" className={getSeverityColor(result.severity)}>
+                                                                    {result.severity.charAt(0).toUpperCase() + result.severity.slice(1)} Severity
+                                                                </Badge>
+                                                                <Badge variant="secondary" className="bg-blue-100 text-blue-700">
+                                                                    {result.probability}% Confidence
+                                                                </Badge>
+                                                            </div>
+                                                        </div>
+                                                        <div>{getSeverityIcon(result.severity)}</div>
+                                                    </div>
+                                                </CardHeader>
+
+                                                <CardContent className="space-y-4">
+                                                    <div className="bg-white/50 p-3 rounded-lg">
+                                                        <p className="text-sm font-medium text-muted-foreground">
+                                                            💡 {result.explanation}
+                                                        </p>
+                                                    </div>
+
+                                                    <p className="text-muted-foreground">{result.description}</p>
+
+                                                    <Separator />
+
+                                                    <Collapsible defaultOpen={index === 0}>
+                                                        <CollapsibleTrigger className="flex items-center gap-2 font-semibold hover:text-primary transition-colors">
+                                                            <CheckCircle className="w-4 h-4 text-primary" />
+                                                            Recommendations ({result.recommendations.length})
+                                                            <ChevronDown className="w-4 h-4 ml-auto" />
+                                                        </CollapsibleTrigger>
+                                                        <CollapsibleContent className="mt-3">
+                                                            <ul className="space-y-2">
+                                                                {result.recommendations.map((rec, recIndex) => (
+                                                                    <li key={recIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                                                        <ArrowRight className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                                                                        {rec}
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        </CollapsibleContent>
+                                                    </Collapsible>
+
+                                                    {result.requiresEmergency && (
+                                                        <div className="bg-red-100 border border-red-300 p-3 rounded-lg">
+                                                            <p className="text-sm font-medium text-red-800">
+                                                                ⚠️ This condition may require emergency attention.
+                                                            </p>
+                                                        </div>
+                                                    )}
+                                                </CardContent>
+                                            </Card>
+                                        ))}
+                                    </div>
+                                </div>
 
                                 {/* CTA */}
                                 <Card className="glass-card border-0 bg-gradient-to-r from-primary/10 to-teal-500/10">
                                     <CardContent className="py-8 text-center">
                                         <h3 className="text-xl font-semibold mb-2">Need Professional Guidance?</h3>
                                         <p className="text-muted-foreground mb-6">
-                                            Connect with a certified healthcare professional for personalized medical advice.
+                                            Always consult with a healthcare professional for accurate diagnosis and treatment.
                                         </p>
                                         <div className="flex flex-wrap justify-center gap-4">
                                             <Link to="/consultation">
