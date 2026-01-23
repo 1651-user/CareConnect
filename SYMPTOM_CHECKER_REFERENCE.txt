@@ -1,0 +1,504 @@
+================================================================================
+CARECONNECT SYMPTOM CHECKER & HEALTH ASSISTANT
+COMPLETE SYMPTOMS AND CONDITIONS REFERENCE
+================================================================================
+
+This document lists all symptoms and medical conditions that the CareConnect
+Symptom Checker and Health Assistant can identify and provide recommendations for.
+
+Last Updated: January 22, 2026
+Total Symptoms: 132
+Total Conditions: 8
+
+================================================================================
+SECTION 1: ALL AVAILABLE SYMPTOMS (132 Total)
+================================================================================
+
+ORGANIZED BY CATEGORY:
+
+--- MUSCULOSKELETAL (10 Symptoms) ---
+✓ Fractures
+✓ Sprains
+✓ Strains
+✓ Dislocations
+✓ Arthritis Pain
+✓ Osteoporosis-related Weakness
+✓ Neck Pain
+✓ Shoulder Stiffness
+✓ Back Pain
+✓ Muscle Cramps
+
+--- EYE & EAR (12 Symptoms) ---
+✓ Eye Pain
+✓ Redness in Eyes
+✓ Dry Eyes
+✓ Watery Eyes
+✓ Sensitivity to Light
+✓ Double Vision (RED FLAG)
+✓ Blurred Vision
+✓ Eye Irritation
+✓ Ear Pain
+✓ Hearing Loss
+✓ Ringing in Ears (Tinnitus)
+✓ Ear Discharge
+
+--- RESPIRATORY (14 Symptoms) ---
+✓ Cough
+✓ Cold
+✓ Sore Throat
+✓ Runny Nose
+✓ Sneezing
+✓ Wheezing
+✓ Difficulty Breathing / Shortness of Breath (RED FLAG)
+✓ Sinus Congestion
+✓ Nosebleeds
+✓ Asthma Attacks (RED FLAG)
+✓ Chest Pain (RED FLAG)
+✓ Congestion
+✓ Shortness of Breath (RED FLAG)
+
+--- DIGESTIVE (13 Symptoms) ---
+✓ Nausea
+✓ Vomiting
+✓ Diarrhea
+✓ Constipation
+✓ Stomach Pain
+✓ Bloating
+✓ Gas
+✓ Acid Reflux
+✓ Ulcers
+✓ Heartburn
+✓ Indigestion
+✓ Loss of Taste
+✓ Difficulty Swallowing
+
+--- SKIN & HAIR (11 Symptoms) ---
+✓ Rash
+✓ Itching
+✓ Swelling
+✓ Bruising
+✓ Acne
+✓ Dry Skin
+✓ Hair Loss
+✓ Dandruff
+✓ Sunburn
+✓ Fungal Infections
+✓ Cuts and Wounds
+✓ Burns
+
+--- NEUROLOGICAL (12 Symptoms) ---
+✓ Headache
+✓ Severe/Sudden Headache (RED FLAG)
+✓ Dizziness
+✓ Confusion (RED FLAG)
+✓ Memory Loss
+✓ Seizure/Convulsion (RED FLAG)
+✓ Difficulty Speaking (RED FLAG)
+✓ Weakness
+✓ Tremors
+✓ Numbness
+✓ Tingling Sensation
+✓ Memory Lapses
+✓ Neck Stiffness
+
+--- CARDIOVASCULAR (3 Symptoms) ---
+✓ Heart Palpitations (RED FLAG)
+✓ Irregular Heartbeat (RED FLAG)
+✓ Palpitations
+
+--- GENERAL / SYSTEMIC (12 Symptoms) ---
+✓ Fever
+✓ High Fever (≥103°F) (RED FLAG)
+✓ Chills
+✓ Fatigue
+✓ Severe Fatigue
+✓ Weakness
+✓ Night Sweats
+✓ Swollen Lymph Nodes
+✓ Dehydration
+✓ Excessive Sweating
+✓ Anemia-related Fatigue
+
+--- MENTAL HEALTH (8 Symptoms) ---
+✓ Insomnia
+✓ Anxiety
+✓ Stress
+✓ Depression
+✓ Panic Attacks
+✓ Mood Swings
+✓ Irritability
+✓ Lack of Concentration
+
+--- URINARY (4 Symptoms) ---
+✓ Painful Urination
+✓ Frequent Urination
+✓ Blood in Urine
+
+--- OTHER DAILY-LIFE ISSUES (13 Symptoms) ---
+✓ Toothache
+✓ Menstrual Cramps
+✓ Painful Urination
+✓ Frequent Urination
+✓ High Blood Pressure (RED FLAG)
+✓ Low Blood Pressure
+✓ Palpitations
+✓ Loss of Appetite
+✓ Weight Gain
+✓ Weight Loss
+✓ Allergies
+✓ Joint Pain
+✓ Leg Pain
+✓ Walking Difficulty
+✓ Limb Weakness
+✓ Muscle Pain
+
+================================================================================
+SECTION 2: PAIN & INJURY SYMPTOMS (Additional) (8 Symptoms)
+================================================================================
+✓ Muscle Pain
+✓ Joint Pain
+✓ Back Pain
+✓ Leg Pain
+✓ Walking Difficulty
+✓ Limb Weakness
+✓ Muscle Cramps
+
+--- ALLERGIC (1 Symptom) ---
+✓ Allergic Reaction (RED FLAG)
+
+================================================================================
+SECTION 3: MEDICAL CONDITIONS (8 Total)
+================================================================================
+
+Each condition includes symptoms, severity range, duration, and recommendations.
+
+--- CONDITION 1: UPPER RESPIRATORY INFECTION (URI) ---
+Description: A viral infection affecting the nose, throat, and airways. 
+             Usually resolves on its own.
+Severity Range: 30-60%
+Duration: 7-14 days
+Associated Symptoms:
+  • Cough
+  • Sore Throat
+  • Nasal Congestion
+  • Fatigue
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Rest and get 7-9 hours of sleep
+  - Stay hydrated with water, warm tea, broth
+  - Use a humidifier to add moisture to the air
+  - Gargle with warm salt water for sore throat
+  - Eat vitamin C rich foods (oranges, strawberries)
+  - Consider over-the-counter decongestants
+Next Steps: Monitor symptoms, Seek care if symptoms worsen, Follow-up if persistent
+Related Conditions: Flu, Pneumonia
+
+--- CONDITION 2: INFLUENZA (FLU) ---
+Description: A viral infection causing systemic symptoms. Highly contagious.
+Severity Range: 40-75%
+Duration: 5-14 days
+Associated Symptoms:
+  • Fever
+  • Cough
+  • Muscle Pain
+  • Fatigue
+  • Chills
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Rest in bed for at least 5 days
+  - Stay hydrated with fluids and sports drinks
+  - Take antiviral medications within 48 hours
+  - Use acetaminophen or ibuprofen for aches
+  - Avoid contact with others
+  - Humidify air to ease cough
+Next Steps: Antiviral treatment, Monitor for complications, Get flu shot next year
+Related Conditions: Pneumonia, Upper Respiratory Infection
+
+--- CONDITION 3: PNEUMONIA ---
+Description: Lung infection causing inflammation. Can be bacterial or viral.
+Severity Range: 60-95% (HIGH SEVERITY)
+Duration: 2-4 weeks
+Associated Symptoms:
+  • Cough
+  • Fever
+  • Shortness of Breath
+  • Chest Pain
+Red Flag: Yes
+Requires Emergency: No
+Recommendations:
+  - Seek immediate medical attention
+  - Complete full course of antibiotics
+  - Rest and avoid physical activity
+  - Stay hydrated
+  - Monitor oxygen levels if possible
+Next Steps: Medical evaluation, Chest X-ray, Possible hospitalization
+Related Conditions: Bronchitis, Flu
+
+--- CONDITION 4: GASTROENTERITIS (STOMACH FLU) ---
+Description: Intestinal infection causing inflammation. Usually viral and 
+             self-limiting.
+Severity Range: 30-70%
+Duration: 1-3 days
+Associated Symptoms:
+  • Nausea
+  • Vomiting
+  • Diarrhea
+  • Abdominal Pain
+  • Fever
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Stay hydrated with electrolyte solutions
+  - Avoid solid foods initially
+  - Rest until symptoms resolve
+  - Use anti-nausea medication if needed
+  - Wash hands frequently
+Next Steps: Monitor hydration, Gradually reintroduce foods, Seek care if dehydrated
+Related Conditions: None
+
+--- CONDITION 5: URINARY TRACT INFECTION (UTI) ---
+Description: Bacterial infection of the urinary system.
+Severity Range: 40-70%
+Duration: 5-14 days
+Associated Symptoms:
+  • Painful Urination
+  • Frequent Urination
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Drink plenty of water
+  - Take prescribed antibiotics
+  - Use heat therapy on lower abdomen
+  - Avoid caffeine and alcohol
+  - Use cranberry products
+Next Steps: Urinalysis test, Antibiotic course, Follow-up if recurrent
+Related Conditions: None
+
+--- CONDITION 6: MUSCLE STRAIN OR OVERUSE INJURY ---
+Description: Muscle pain caused by strain, overuse, or minor injury. Usually 
+             resolves with rest and care.
+Severity Range: 30-65%
+Duration: 3-7 days
+Associated Symptoms:
+  • Muscle Pain
+  • Leg Pain
+  • Walking Difficulty
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Rest the affected area for 24-48 hours
+  - Apply ice for first 48 hours (20 min intervals)
+  - Use over-the-counter pain relievers (ibuprofen, acetaminophen)
+  - Gently stretch after pain subsides
+  - Use compression bandage if swelling present
+  - Gradually return to activity
+Next Steps: Rest and ice, Monitor improvement, Physical therapy if persistent
+Related Conditions: Joint Pain
+
+--- CONDITION 7: LEG PAIN (LOWER EXTREMITY) ---
+Description: Leg pain can result from muscle strain, poor circulation, nerve 
+             issues, or other causes. Should improve with rest.
+Severity Range: 30-70%
+Duration: Varies (1-14 days)
+Associated Symptoms:
+  • Leg Pain
+  • Walking Difficulty
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Rest and elevate legs when possible
+  - Apply ice or heat as appropriate
+  - Stay active but avoid high-impact activities
+  - Wear compression socks if helpful
+  - Stay hydrated and maintain good nutrition
+  - See doctor if pain worsens or persists over 2 weeks
+Next Steps: Rest and monitor, Leg elevation, Doctor visit if persistent
+Related Conditions: Muscle Strain, Joint Pain
+
+--- CONDITION 8: ARTHRITIS (JOINT INFLAMMATION) ---
+Description: Inflammation of joints causing pain and stiffness. Can be 
+             osteoarthritis or rheumatoid arthritis.
+Severity Range: 40-75%
+Duration: Chronic/long-term
+Associated Symptoms:
+  • Joint Pain
+  • Leg Pain
+  • Walking Difficulty
+Red Flag: No
+Requires Emergency: No
+Recommendations:
+  - Maintain healthy weight to reduce joint stress
+  - Exercise regularly (low-impact: swimming, walking)
+  - Use heat therapy for stiffness
+  - Take anti-inflammatory medications
+  - Physical therapy for range of motion
+  - Consult rheumatologist for diagnosis and management
+Next Steps: Doctor evaluation, Imaging tests, Long-term management plan
+Related Conditions: Muscle Strain
+
+================================================================================
+SECTION 4: RED FLAG SYMPTOMS (EMERGENCY INDICATORS)
+================================================================================
+
+The following symptoms trigger emergency alerts and require immediate medical
+attention:
+
+EMERGENCY LEVEL (Call 911):
+  🚨 Chest Pain + Shortness of Breath
+  🚨 Sudden Severe Headache
+  🚨 Stroke Signs (Severe Headache + Confusion + Difficulty Speaking + Weakness)
+  🚨 Anaphylaxis Signs (Allergic Reaction + Shortness of Breath + Swelling)
+  🚨 Severe Allergic Reaction (Severe Rash + Swelling + Shortness of Breath)
+
+URGENT LEVEL (Seek Care Within 1 Hour):
+  ⚠️  High Fever (≥103°F) with Confusion
+  ⚠️  Severe Abdominal Pain + Vomiting + High Fever
+
+INDIVIDUAL RED FLAG SYMPTOMS:
+  • Fractures
+  • Dislocations
+  • Severe/Sudden Headache
+  • Confusion
+  • Seizure/Convulsion
+  • Difficulty Speaking
+  • Shortness of Breath
+  • Chest Pain
+  • Heart Palpitations
+  • Irregular Heartbeat
+  • High Fever (≥103°F)
+  • Severe Rash/Spreading Rash
+  • Double Vision
+  • Asthma Attacks
+  • Allergic Reaction
+  • High Blood Pressure
+
+================================================================================
+SECTION 5: HOW THE SYMPTOM CHECKER WORKS
+================================================================================
+
+1. NATURAL LANGUAGE INPUT
+   - Users describe symptoms in their own words
+   - The system uses NLP (Natural Language Processing) to understand various
+     symptom descriptions and medical aliases
+
+2. SYMPTOM EXTRACTION
+   - The system identifies all matching symptoms from the database
+   - Uses aliases for flexible matching (e.g., "head pain" matches "headache")
+
+3. RED FLAG DETECTION
+   - Immediately checks for emergency symptoms
+   - Alerts users if emergency care is required
+
+4. CONDITION MATCHING
+   - Analyzes symptom combinations against known medical conditions
+   - Calculates confidence levels (10-95%) for each potential condition
+
+5. RECOMMENDATIONS
+   - Provides evidence-based recommendations for each identified condition
+   - Suggests next steps and when to seek professional medical care
+
+6. DISCLAIMER
+   - All recommendations include clear disclaimers that they are for
+     informational purposes and not a substitute for professional medical advice
+
+================================================================================
+SECTION 6: SYMPTOM ALIASES & NLP MATCHING
+================================================================================
+
+The system recognizes multiple ways users might describe symptoms:
+
+Examples:
+  • Headache: "head pain", "head ache", "migraine", "throbbing head", "hurts head"
+  • Chest Pain: "chest ache", "chest discomfort", "chest tightness", "pressure in chest"
+  • Shortness of Breath: "difficulty breathing", "can't catch breath", "gasping for air"
+  • Fever: "high temperature", "running a fever", "elevated temperature"
+  • Nausea: "feel sick", "queasy", "sick to stomach", "nauseous"
+  • Joint Pain: "arthritis", "joint ache", "sore joints", "knee pain", "hip pain"
+
+Total Alias Entries: 500+
+
+================================================================================
+SECTION 7: SEVERITY LEVELS
+================================================================================
+
+Symptoms are categorized by severity:
+
+LOW SEVERITY:
+  - Minor symptoms typically treated with OTC medications or rest
+  - Examples: Headache, Cough, Dry Skin, Acne, Fatigue
+
+MEDIUM SEVERITY:
+  - Symptoms requiring attention but not immediately life-threatening
+  - Examples: Fever, Chest Discomfort, Abdominal Pain, Muscle Pain, Dizziness
+
+HIGH SEVERITY:
+  - Symptoms indicating serious conditions requiring immediate medical attention
+  - Examples: Chest Pain, Severe Headache, Shortness of Breath, Seizure, Confusion
+
+================================================================================
+SECTION 8: SYMPTOM CATEGORIES FOR BROWSING
+================================================================================
+
+Users can browse symptoms by category:
+
+  • Musculoskeletal (Bones, Joints, Muscles)
+  • Eye & Ear (Vision, Hearing, Eye/Ear Pain)
+  • Respiratory (Breathing, Cough, Throat)
+  • Digestive (Stomach, Nausea, Bowel Issues)
+  • Skin & Hair (Rash, Itching, Dermatological)
+  • Neurological (Headache, Confusion, Numbness)
+  • Cardiovascular (Heart, Pulse, Blood Pressure)
+  • Systemic (Fever, Fatigue, General Symptoms)
+  • Mental Health (Anxiety, Depression, Stress)
+  • Urinary (Urination Issues)
+  • Other (Toothache, Allergies, Menstrual)
+
+================================================================================
+SECTION 9: TIPS FOR USERS
+================================================================================
+
+Best Practices When Using Symptom Checker:
+
+1. Be Specific: Describe when symptoms started and how severe they are
+2. Include Duration: Tell how long you've had the symptoms
+3. Mention Severity: Use descriptors like "mild", "moderate", or "severe"
+4. List All Symptoms: Include all symptoms you're experiencing
+5. Note Triggers: Mention what might have caused the symptoms
+6. Don't Self-Diagnose: The checker suggests possibilities, not diagnoses
+7. Seek Professional Help: Always consult a doctor for proper diagnosis
+8. Report Red Flags: Immediately seek emergency care for warning signs
+
+================================================================================
+SECTION 10: DISCLAIMER & IMPORTANT INFORMATION
+================================================================================
+
+This Symptom Checker and Health Assistant are designed for EDUCATIONAL and
+INFORMATIONAL PURPOSES ONLY.
+
+IMPORTANT:
+  ✓ This is NOT a substitute for professional medical advice
+  ✓ Do NOT use this to diagnose or treat any medical condition
+  ✓ Always consult with a qualified healthcare professional
+  ✓ For emergencies, CALL 911 or go to the nearest emergency room
+  ✓ If you have a medical emergency, do not rely on this tool
+
+The information provided:
+  - Is based on general medical knowledge
+  - May not be complete or current
+  - Is not intended to replace professional medical judgment
+  - Should be verified with a licensed healthcare provider
+
+================================================================================
+CONTACT & SUPPORT
+================================================================================
+
+For more information about CareConnect features or to report issues:
+  • Check the application help section
+  • Contact your healthcare provider
+  • In case of emergency, call 911
+
+================================================================================
+END OF REFERENCE DOCUMENT
+================================================================================
