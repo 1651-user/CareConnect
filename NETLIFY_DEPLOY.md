@@ -45,4 +45,5 @@ These are needed for the serverless function handling authentication.
 ## 4. Troubleshooting
 
 - **Auth Errors**: If authentication fails, check the Netlify Function logs in the Netlify Dashboard to see if there are database connection errors. Ensure `DATABASE_URL` is correct and accessible.
+- **Empty/White Screen or `getSession` Error**: If you see a white screen or "Cannot read properties of undefined (reading 'getSession')" in the console, it means the **Frontend Environment Variables** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) are missing or incorrect in Netlify.
 - **CORS/Redirects**: The `netlify.toml` handles routing `/api/auth/*` to the serverless function. If you see 404s on auth routes, verify the redirects in `netlify.toml` are being picked up (Netlify summary will show "1 redirect rule processed").
